@@ -3,455 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 2: Number Systems - 20 Marks MCQ Test</title>
+    <title>Chapter 2: Number Systems - Practice Test</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
             color: #333;
             line-height: 1.6;
             margin: 0;
             padding: 20px;
         }
         .container {
-            max-width: 800px;
-            margin: 20px auto;
-            background: #fff;
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
             padding: 30px;
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
         h1 {
-            color: #2c3e50;
             text-align: center;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 15px;
-            margin-top: 0;
+            color: #1a365d;
+            margin-bottom: 5px;
         }
-        .test-info {
+        .subtitle {
+            text-align: center;
+            color: #4a5568;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        .info-bar {
             display: flex;
             justify-content: space-between;
-            background: #e8f4fd;
+            background-color: #e2e8f0;
             padding: 12px 20px;
-            border-radius: 6px;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 30px;
-        }
-        .question-card {
-            background: #fafafa;
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            padding: 20px;
-            margin-bottom: 25px;
-            transition: all 0.3s ease;
-        }
-        .question-text {
-            font-weight: 600;
-            font-size: 1.1em;
-            margin-bottom: 15px;
-            color: #2c3e50;
-        }
-        .options-list {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-        .options-list li {
-            margin-bottom: 10px;
-        }
-        label {
-            display: block;
-            padding: 10px 15px;
-            background: #fff;
-            border: 1px solid #dcdde1;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background-color 0.2s, border-color 0.2s;
-        }
-        label:hover {
-            background-color: #f1f2f6;
-            border-color: #b2bec3;
-        }
-        input[type="radio"] {
-            margin-right: 10px;
-            transform: scale(1.1);
-        }
-        .actions {
-            text-align: center;
-            margin-top: 40px;
-        }
-        .btn {
-            padding: 12px 30px;
-            font-size: 1.1em;
-            font-weight: bold;
-            border: none;
             border-radius: 5px;
-            cursor: pointer;
-            margin: 10px;
-            transition: background-color 0.2s;
-        }
-        .btn-submit {
-            background-color: #2ecc71;
-            color: white;
-        }
-        .btn-submit:hover {
-            background-color: #27ae60;
-        }
-        .btn-reset {
-            background-color: #95a5a6;
-            color: white;
-        }
-        .btn-reset:hover {
-            background-color: #7f8c8d;
-        }
-        #result-box {
-            display: none;
-            background-color: #34495e;
-            color: white;
-            padding: 20px;
-            border-radius: 6px;
-            text-align: center;
-            font-size: 1.4em;
             font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .instructions {
+            background-color: #ebf8ff;
+            border-left: 4px solid #3182ce;
+            padding: 12px 15px;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .question-title {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        .marks {
+            float: right;
+            color: #718096;
+            font-size: 0.9em;
+        }
+        .answer-space {
+            width: 100%;
+            height: 65px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            padding: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+        }
+        .btn-container {
+            text-align: center;
             margin-top: 30px;
         }
-        /* Grading Classes */
-        .correct {
-            border-left: 5px solid #2ecc71;
-            background-color: #f1f9f5;
+        .btn {
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
         }
-        .incorrect {
-            border-left: 5px solid #e74c3c;
-            background-color: #fdf2f2;
+        .btn:hover {
+            background-color: #2b6cb0;
         }
-        .correct-answer-hint {
-            display: none;
-            color: #27ae60;
-            font-weight: bold;
-            margin-top: 10px;
-            font-size: 0.95em;
+        @media print {
+            .btn-container, .answer-space {
+                display: none;
+            }
+            .print-line {
+                display: block;
+                border-bottom: 1px solid #999;
+                margin-top: 40px;
+            }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Computer Science (Grade 9)</h1>
-    <h2 style="text-align: center; color: #7f8c8d; margin-top: -10px;">Chapter 2: Number Systems</h2>
+    <h1>Computer Science — Class 9th</h1>
+    <div class="subtitle">Chapter 2: Number Systems (Practice Test)</div>
     
-    <div class="test-info">
-        <span>Marks: 20</span>
-        <span>Time Allowed: 30 Mins</span>
+    <div class="info-bar">
+        <span>Total Marks: 20</span>
+        <span>Time Allowed: 45 Mins</span>
     </div>
 
-    <form id="quizForm">
+    <div class="instructions">
+        <strong>Instructions:</strong> Answer all questions clearly. Each question carries 2 marks. Show step-by-step working for conversion and calculation problems.
+    </div>
+
+    <form>
         <!-- Q1 -->
-        <div class="question-card" id="card-q1">
-            <div class="question-text">1. What does the acronym ASCII stand for?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q1" value="a"> (a) American Standard Code for Information Interchange</label></li>
-                <li><label><input type="radio" name="q1" value="b"> (b) Advanced Standard Code for Information Interchange</label></li>
-                <li><label><input type="radio" name="q1" value="c"> (c) American Standard Communication for Information Interchange</label></li>
-                <li><label><input type="radio" name="q1" value="d"> (d) Advanced Standard Communication for Information Interchange</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q1">Correct Answer: (a)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                1. Convert the decimal number <code>45</code> into its binary equivalent.
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q2 -->
-        <div class="question-card" id="card-q2">
-            <div class="question-text">2. What is the base value of the Octal system?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q2" value="a"> (a) 2</label></li>
-                <li><label><input type="radio" name="q2" value="b"> (b) 8</label></li>
-                <li><label><input type="radio" name="q2" value="c"> (c) 10</label></li>
-                <li><label><input type="radio" name="q2" value="d"> (d) 16</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q2">Correct Answer: (b)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                2. Convert the binary number <code>110101<sub>2</sub></code> into its decimal equivalent.
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q3 -->
-        <div class="question-card" id="card-q3">
-            <div class="question-text">3. How many bits are used in standard, basic ASCII encoding?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q3" value="a"> (a) 7 bits</label></li>
-                <li><label><input type="radio" name="q3" value="b"> (b) 8 bits</label></li>
-                <li><label><input type="radio" name="q3" value="c"> (c) 16 bits</label></li>
-                <li><label><input type="radio" name="q3" value="d"> (d) 32 bits</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q3">Correct Answer: (a)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                3. What is the range of values for an unsigned 2-byte (16-bit) integer?
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q4 -->
-        <div class="question-card" id="card-q4">
-            <div class="question-text">4. Which Unicode scheme uses 1 to 4 bytes per character and is backward compatible with ASCII?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q4" value="a"> (a) UTF-8</label></li>
-                <li><label><input type="radio" name="q4" value="b"> (b) UTF-16</label></li>
-                <li><label><input type="radio" name="q4" value="c"> (c) UTF-32</label></li>
-                <li><label><input type="radio" name="q4" value="d"> (d) Extended ASCII</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q4">Correct Answer: (a)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                4. Explain how negative integers are represented using Two's Complement.
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q5 -->
-        <div class="question-card" id="card-q5">
-            <div class="question-text">5. What is the maximum decimal value that can be represented by an unsigned 1-byte whole number?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q5" value="a"> (a) 127</label></li>
-                <li><label><input type="radio" name="q5" value="b"> (b) 128</label></li>
-                <li><label><input type="radio" name="q5" value="c"> (c) 255</label></li>
-                <li><label><input type="radio" name="q5" value="d"> (d) 256</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q5">Correct Answer: (c)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                5. What is the primary purpose of the ASCII encoding scheme?
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q6 -->
-        <div class="question-card" id="card-q6">
-            <div class="question-text">6. Which method do computers primarily use to store negative values?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q6" value="a"> (a) One's Complement</label></li>
-                <li><label><input type="radio" name="q6" value="b"> (b) Two's Complement</label></li>
-                <li><label><input type="radio" name="q6" value="c"> (c) Excess-3 Notation</label></li>
-                <li><label><input type="radio" name="q6" value="d"> (d) Sign-Magnitude</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q6">Correct Answer: (b)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                6. Differentiate between ASCII and Unicode text encoding standards.
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q7 -->
-        <div class="question-card" id="card-q7">
-            <div class="question-text">7. What is the binary equivalent of the decimal number 83?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q7" value="a"> (a) 1010011</label></li>
-                <li><label><input type="radio" name="q7" value="b"> (b) 1100101</label></li>
-                <li><label><input type="radio" name="q7" value="c"> (c) 1011001</label></li>
-                <li><label><input type="radio" name="q7" value="d"> (d) 1110001</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q7">Correct Answer: (a)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                7. Calculate the binary sum: <code>1011<sub>2</sub> + 1101<sub>2</sub></code>.
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q8 -->
-        <div class="question-card" id="card-q8">
-            <div class="question-text">8. In 32-bit single-precision floating-point representation, how many bits are used for the exponent?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q8" value="a"> (a) 1 bit</label></li>
-                <li><label><input type="radio" name="q8" value="b"> (b) 8 bits</label></li>
-                <li><label><input type="radio" name="q8" value="c"> (c) 23 bits</label></li>
-                <li><label><input type="radio" name="q8" value="d"> (d) 32 bits</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q8">Correct Answer: (b)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                8. How does the RGB color model represent digital images?
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q9 -->
-        <div class="question-card" id="card-q9">
-            <div class="question-text">9. What are the tiny dots that make up an image called?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q9" value="a"> (a) Nodes</label></li>
-                <li><label><input type="radio" name="q9" value="b"> (b) Bits</label></li>
-                <li><label><input type="radio" name="q9" value="c"> (c) Bytes</label></li>
-                <li><label><input type="radio" name="q9" value="d"> (d) Pixels</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q9">Correct Answer: (d)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                9. Briefly explain the 32-bit Single-Precision Floating-Point standard components (Sign, Exponent, Mantissa).
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
         <!-- Q10 -->
-        <div class="question-card" id="card-q10">
-            <div class="question-text">10. In the RGB color model, what color does the pixel value (255, 0, 0) represent?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q10" value="a"> (a) Bright Red</label></li>
-                <li><label><input type="radio" name="q10" value="b"> (b) Bright Green</label></li>
-                <li><label><input type="radio" name="q10" value="c"> (c) Bright Blue</label></li>
-                <li><label><input type="radio" name="q10" value="d"> (d) Yellow</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q10">Correct Answer: (a)</div>
+        <div class="question">
+            <div class="question-title">
+                <span class="marks">[2 Marks]</span>
+                10. Convert the hexadecimal value <code>2F</code> into decimal representation.
+            </div>
+            <textarea class="answer-space" placeholder="Write your working/answer here..."></textarea>
         </div>
 
-        <!-- Q11 -->
-        <div class="question-card" id="card-q11">
-            <div class="question-text">11. What is the minimum integer value that can be stored in a signed 1-byte integer?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q11" value="a"> (a) -127</label></li>
-                <li><label><input type="radio" name="q11" value="b"> (b) -128</label></li>
-                <li><label><input type="radio" name="q11" value="c"> (c) -255</label></li>
-                <li><label><input type="radio" name="q11" value="d"> (d) -256</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q11">Correct Answer: (b)</div>
-        </div>
-
-        <!-- Q12 -->
-        <div class="question-card" id="card-q12">
-            <div class="question-text">12. Under UTF-32, how many bytes are fixed to represent each character?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q12" value="a"> (a) 1 byte</label></li>
-                <li><label><input type="radio" name="q12" value="b"> (b) 2 bytes</label></li>
-                <li><label><input type="radio" name="q12" value="c"> (c) 4 bytes</label></li>
-                <li><label><input type="radio" name="q12" value="d"> (d) 8 bytes</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q12">Correct Answer: (c)</div>
-        </div>
-
-        <!-- Q13 -->
-        <div class="question-card" id="card-q13">
-            <div class="question-text">13. How many bytes are in 1 Kilobyte (KB)?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q13" value="a"> (a) 8 Bytes</label></li>
-                <li><label><input type="radio" name="q13" value="b"> (b) 1000 Bytes</label></li>
-                <li><label><input type="radio" name="q13" value="c"> (c) 1024 Bytes</label></li>
-                <li><label><input type="radio" name="q13" value="d"> (d) 1,048,576 Bytes</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q13">Correct Answer: (c)</div>
-        </div>
-
-        <!-- Q14 -->
-        <div class="question-card" id="card-q14">
-            <div class="question-text">14. What is the octal equivalent of the decimal number 83?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q14" value="a"> (a) 123</label></li>
-                <li><label><input type="radio" name="q14" value="b"> (b) 653</label></li>
-                <li><label><input type="radio" name="q14" value="c"> (c) 83</label></li>
-                <li><label><input type="radio" name="q14" value="d"> (d) 101</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q14">Correct Answer: (a)</div>
-        </div>
-
-        <!-- Q15 -->
-        <div class="question-card" id="card-q15">
-            <div class="question-text">15. What does the binary number 110101011 equal to in octal?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q15" value="a"> (a) 123</label></li>
-                <li><label><input type="radio" name="q15" value="b"> (b) 653</label></li>
-                <li><label><input type="radio" name="q15" value="c"> (c) 523</label></li>
-                <li><label><input type="radio" name="q15" value="d"> (d) 419</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q15">Correct Answer: (b)</div>
-        </div>
-
-        <!-- Q16 -->
-        <div class="question-card" id="card-q16">
-            <div class="question-text">16. Which image file format is uncompressed, supports transparency, and maintains high quality?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q16" value="a"> (a) JPEG</label></li>
-                <li><label><input type="radio" name="q16" value="b"> (b) PNG</label></li>
-                <li><label><input type="radio" name="q16" value="c"> (c) GIF</label></li>
-                <li><label><input type="radio" name="q16" value="d"> (d) MP4</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q16">Correct Answer: (b)</div>
-        </div>
-
-        <!-- Q17 -->
-        <div class="question-card" id="card-q17">
-            <div class="question-text">17. In binary addition rules, what is 1 + 1?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q17" value="a"> (a) 0, with a carry of 1 to the next higher bit</label></li>
-                <li><label><input type="radio" name="q17" value="b"> (b) 1, with a carry of 0</label></li>
-                <li><label><input type="radio" name="q17" value="c"> (c) 1, with a carry of 1</label></li>
-                <li><label><input type="radio" name="q17" value="d"> (d) 2</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q17">Correct Answer: (a)</div>
-        </div>
-
-        <!-- Q18 -->
-        <div class="question-card" id="card-q18">
-            <div class="question-text">18. The first hard drive, created by IBM in 1956, weighed:</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q18" value="a"> (a) Over a ton</label></li>
-                <li><label><input type="radio" name="q18" value="b"> (b) 10 kilograms</label></li>
-                <li><label><input type="radio" name="q18" value="c"> (c) 100 pounds</label></li>
-                <li><label><input type="radio" name="q18" value="d"> (d) 5 tons</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q18">Correct Answer: (a)</div>
-        </div>
-
-        <!-- Q19 -->
-        <div class="question-card" id="card-q19">
-            <div class="question-text">19. What is the approximate range of values for single-precision floating point numbers?</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q19" value="a"> (a) 1.4 x 10^-45 to 3.4 x 10^38</label></li>
-                <li><label><input type="radio" name="q19" value="b"> (b) 4.9 x 10^-324 to 1.8 x 10^308</label></li>
-                <li><label><input type="radio" name="q19" value="c"> (c) 1.4 x 10^-38 to 3.4 x 10^45</label></li>
-                <li><label><input type="radio" name="q19" value="d"> (d) 4.9 x 10^-308 to 1.8 x 10^324</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q19">Correct Answer: (a)</div>
-        </div>
-
-        <!-- Q20 -->
-        <div class="question-card" id="card-q20">
-            <div class="question-text">20. Convert the decimal number 2297 to its Hexadecimal form:</div>
-            <ul class="options-list">
-                <li><label><input type="radio" name="q20" value="a"> (a) 8F9</label></li>
-                <li><label><input type="radio" name="q20" value="b"> (b) D6B2</label></li>
-                <li><label><input type="radio" name="q20" value="c"> (c) 1A3</label></li>
-                <li><label><input type="radio" name="q20" value="d"> (d) 419</label></li>
-            </ul>
-            <div class="correct-answer-hint" id="hint-q20">Correct Answer: (a)</div>
-        </div>
-
-        <div class="actions">
-            <button type="button" class="btn btn-submit" onclick="submitQuiz()">Submit Test & Check Answers</button>
-            <button type="button" class="btn btn-reset" onclick="resetQuiz()">Reset Test</button>
+        <div class="btn-container">
+            <button type="button" class="btn" onclick="window.print()">Print / Save as PDF</button>
         </div>
     </form>
-
-    <div id="result-box"></div>
 </div>
-
-<script>
-    function submitQuiz() {
-        const answers = {
-            q1: 'a', q2: 'b', q3: 'a', q4: 'a', q5: 'c',
-            q6: 'b', q7: 'a', q8: 'b', q9: 'd', q10: 'a',
-            q11: 'b', q12: 'c', q13: 'c', q14: 'a', q15: 'b',
-            q16: 'b', q17: 'a', q18: 'a', q19: 'a', q20: 'a'
-        };
-        
-        let score = 0;
-        const totalQuestions = 20;
-
-        for (let i = 1; i <= totalQuestions; i++) {
-            const qName = 'q' + i;
-            const selected = document.querySelector(`input[name="${qName}"]:checked`);
-            const card = document.getElementById(`card-q${i}`);
-            const hint = document.getElementById(`hint-q${i}`);
-            
-            // Clear prior results
-            card.classList.remove('correct', 'incorrect');
-            if (hint) hint.style.display = 'none';
-
-            if (selected) {
-                if (selected.value === answers[qName]) {
-                    score++;
-                    card.classList.add('correct');
-                } else {
-                    card.classList.add('incorrect');
-                    if (hint) hint.style.display = 'block';
-                }
-            } else {
-                card.classList.add('incorrect');
-                if (hint) hint.style.display = 'block';
-            }
-        }
-
-        const resultBox = document.getElementById('result-box');
-        resultBox.innerText = "Final Score: " + score + " / " + totalQuestions + " (" + Math.round((score / totalQuestions) * 100) + "%)";
-        resultBox.style.display = 'block';
-        
-        // Auto scroll to results box
-        resultBox.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function resetQuiz() {
-        const totalQuestions = 20;
-        for (let i = 1; i <= totalQuestions; i++) {
-            const card = document.getElementById(`card-q${i}`);
-            const hint = document.getElementById(`hint-q${i}`);
-            card.classList.remove('correct', 'incorrect');
-            if (hint) hint.style.display = 'none';
-        }
-        document.getElementById('quizForm').reset();
-        document.getElementById('result-box').style.display = 'none';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-</script>
 
 </body>
 </html>
