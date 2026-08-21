@@ -3,478 +3,453 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Test Class 9 Computer Science - Mairi Darsgah</title>
+    <title>Chapter 2: Number Systems - 20 Marks MCQ Test</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            background-color: #f4f6f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
             color: #333;
-        }
-        .quiz-container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        .header {
-            text-align: center;
-            border-bottom: 2px solid #1a5276;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-        .header h1 {
+            line-height: 1.6;
             margin: 0;
-            color: #1a5276;
-            font-size: 26px;
-            text-transform: uppercase;
+            padding: 20px;
         }
-        .header h3 {
-            margin: 5px 0;
-            color: #333;
-            font-size: 18px;
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         }
-        .header p {
-            margin: 3px 0;
-            font-size: 14px;
-            color: #555;
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-top: 0;
         }
-        .info-bar {
+        .test-info {
             display: flex;
             justify-content: space-between;
-            background: #eef2f5;
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .registration-box {
-            background: #fdfdfd;
-            border: 1px solid #dcdcdc;
-            padding: 20px;
+            background: #e8f4fd;
+            padding: 12px 20px;
             border-radius: 6px;
-            margin-bottom: 20px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        .form-group label {
-            display: block;
             font-weight: bold;
-            margin-bottom: 5px;
-        }
-        .form-group input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-size: 15px;
+            color: #2c3e50;
+            margin-bottom: 30px;
         }
         .question-card {
-            display: none;
             background: #fafafa;
             border: 1px solid #e0e0e0;
-            padding: 20px;
             border-radius: 6px;
-            margin-bottom: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
         }
-        .question-card.active {
-            display: block;
-        }
-        .question-title {
-            font-weight: bold;
-            font-size: 16px;
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1em;
             margin-bottom: 15px;
-            color: #1a5276;
+            color: #2c3e50;
         }
-        .options label {
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .options-list li {
+            margin-bottom: 10px;
+        }
+        label {
             display: block;
-            margin: 10px 0;
-            padding: 8px 12px;
+            padding: 10px 15px;
             background: #fff;
-            border: 1px solid #ddd;
+            border: 1px solid #dcdde1;
             border-radius: 4px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background-color 0.2s, border-color 0.2s;
         }
-        .options label:hover {
-            background: #f0f4f8;
+        label:hover {
+            background-color: #f1f2f6;
+            border-color: #b2bec3;
         }
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.1);
         }
-        .btn-action {
-            flex: 1;
-            background-color: #1a5276;
-            color: white;
+        .actions {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
             border: none;
-            padding: 12px;
-            font-size: 16px;
             border-radius: 5px;
             cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.2s;
         }
-        .btn-action:hover {
-            background-color: #154360;
+        .btn-submit {
+            background-color: #2ecc71;
+            color: white;
         }
-        .btn-secondary {
+        .btn-submit:hover {
+            background-color: #27ae60;
+        }
+        .btn-reset {
+            background-color: #95a5a6;
+            color: white;
+        }
+        .btn-reset:hover {
             background-color: #7f8c8d;
         }
-        .btn-secondary:hover {
-            background-color: #626567;
-        }
-        #quiz-section {
+        #result-box {
             display: none;
-        }
-        #result-container {
-            margin-top: 20px;
+            background-color: #34495e;
+            color: white;
             padding: 20px;
+            border-radius: 6px;
             text-align: center;
-            border-radius: 5px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        /* Grading Classes */
+        .correct {
+            border-left: 5px solid #2ecc71;
+            background-color: #f1f9f5;
+        }
+        .incorrect {
+            border-left: 5px solid #e74c3c;
+            background-color: #fdf2f2;
+        }
+        .correct-answer-hint {
             display: none;
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        #result-container h3 {
-            margin-top: 0;
-            font-size: 22px;
-        }
-        #result-container p {
-            font-size: 18px;
-            margin: 10px 0 0 0;
-        }
-        .error-message {
-            color: #d9534f;
-            font-size: 13px;
-            margin-top: 5px;
-            display: none;
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.95em;
         }
     </style>
 </head>
 <body>
 
-<div class="quiz-container">
-    <div class="header">
-        <h1>Mairi Darsgah</h1>
-        <h3>Computer Science Online E-Test (Class 9)</h3>
-        <p><strong>Punjab Textbook Board — Chapter 1: Problem Solving</strong></p>
-        <p>Test Prepared By: <strong>Israr Gul Durrani</strong> | WhatsApp: <strong>03336006769</strong></p>
+<div class="container">
+    <h1>Computer Science (Grade 9)</h1>
+    <h2 style="text-align: center; color: #7f8c8d; margin-top: -10px;">Chapter 2: Number Systems</h2>
+    
+    <div class="test-info">
+        <span>Marks: 20</span>
+        <span>Time Allowed: 30 Mins</span>
     </div>
 
-    <div id="registration-section" class="registration-box">
-        <h3 style="margin-top:0; color:#1a5276;">Student Registration</h3>
-        <div class="form-group">
-            <label for="studentName">Full Name <span style="color:red;">*</span></label>
-            <input type="text" id="studentName" placeholder="Enter your full name" required>
-            <span id="nameError" class="error-message">Please enter your name to start the test.</span>
-        </div>
-        <div class="form-group">
-            <label for="rollNo">Roll Number / ID (Optional)</label>
-            <input type="text" id="rollNo" placeholder="Enter roll number">
-        </div>
-        <button type="button" class="btn-action" onclick="startTest()">Start E-Test</button>
-    </div>
-
-    <div id="quiz-section">
-        <div class="info-bar">
-            <span id="displayStudentName">Student: </span>
-            <span id="questionProgress">Question 1 / 20</span>
+    <form id="quizForm">
+        <!-- Q1 -->
+        <div class="question-card" id="card-q1">
+            <div class="question-text">1. What does the acronym ASCII stand for?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q1" value="a"> (a) American Standard Code for Information Interchange</label></li>
+                <li><label><input type="radio" name="q1" value="b"> (b) Advanced Standard Code for Information Interchange</label></li>
+                <li><label><input type="radio" name="q1" value="c"> (c) American Standard Communication for Information Interchange</label></li>
+                <li><label><input type="radio" name="q1" value="d"> (d) Advanced Standard Communication for Information Interchange</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q1">Correct Answer: (a)</div>
         </div>
 
-        <form id="quizForm">
-            <div class="question-card active" id="qCard1">
-                <div class="question-title">1. Which of the following is the first step in solving a problem?</div>
-                <div class="options">
-                    <label><input type="radio" name="q1" value="A"> A) Planning a solution</label>
-                    <label><input type="radio" name="q1" value="B"> B) Defining a problem</label>
-                    <label><input type="radio" name="q1" value="C"> C) Analyzing the problem</label>
-                    <label><input type="radio" name="q1" value="D"> D) Candid solution</label>
-                </div>
-            </div>
+        <!-- Q2 -->
+        <div class="question-card" id="card-q2">
+            <div class="question-text">2. What is the base value of the Octal system?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q2" value="a"> (a) 2</label></li>
+                <li><label><input type="radio" name="q2" value="b"> (b) 8</label></li>
+                <li><label><input type="radio" name="q2" value="c"> (c) 10</label></li>
+                <li><label><input type="radio" name="q2" value="d"> (d) 16</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q2">Correct Answer: (b)</div>
+        </div>
 
-            <div class="question-card" id="qCard2">
-                <div class="question-title">2. A pictorial representation of an algorithm is called a:</div>
-                <div class="options">
-                    <label><input type="radio" name="q2" value="A"> A) Flowchart</label>
-                    <label><input type="radio" name="q2" value="B"> B) Graph</label>
-                    <label><input type="radio" name="q2" value="C"> C) Matrix</label>
-                    <label><input type="radio" name="q2" value="D"> D) Data structure</label>
-                </div>
-            </div>
+        <!-- Q3 -->
+        <div class="question-card" id="card-q3">
+            <div class="question-text">3. How many bits are used in standard, basic ASCII encoding?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q3" value="a"> (a) 7 bits</label></li>
+                <li><label><input type="radio" name="q3" value="b"> (b) 8 bits</label></li>
+                <li><label><input type="radio" name="q3" value="c"> (c) 16 bits</label></li>
+                <li><label><input type="radio" name="q3" value="d"> (d) 32 bits</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q3">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard3">
-                <div class="question-title">3. Which symbol in a flowchart represents a decision-making step?</div>
-                <div class="options">
-                    <label><input type="radio" name="q3" value="A"> A) Oval</label>
-                    <label><input type="radio" name="q3" value="B"> B) Diamond</label>
-                    <label><input type="radio" name="q3" value="C"> C) Parallelogram</label>
-                    <label><input type="radio" name="q3" value="D"> D) Rectangle</label>
-                </div>
-            </div>
+        <!-- Q4 -->
+        <div class="question-card" id="card-q4">
+            <div class="question-text">4. Which Unicode scheme uses 1 to 4 bytes per character and is backward compatible with ASCII?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q4" value="a"> (a) UTF-8</label></li>
+                <li><label><input type="radio" name="q4" value="b"> (b) UTF-16</label></li>
+                <li><label><input type="radio" name="q4" value="c"> (c) UTF-32</label></li>
+                <li><label><input type="radio" name="q4" value="d"> (d) Extended ASCII</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q4">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard4">
-                <div class="question-title">4. A rectangle symbol in a flowchart is used to show:</div>
-                <div class="options">
-                    <label><input type="radio" name="q4" value="A"> A) Input / Output</label>
-                    <label><input type="radio" name="q4" value="B"> B) Decision Making</label>
-                    <label><input type="radio" name="q4" value="C"> C) Processing</label>
-                    <label><input type="radio" name="q4" value="D"> D) Start / Stop</label>
-                </div>
-            </div>
+        <!-- Q5 -->
+        <div class="question-card" id="card-q5">
+            <div class="question-text">5. What is the maximum decimal value that can be represented by an unsigned 1-byte whole number?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q5" value="a"> (a) 127</label></li>
+                <li><label><input type="radio" name="q5" value="b"> (b) 128</label></li>
+                <li><label><input type="radio" name="q5" value="c"> (c) 255</label></li>
+                <li><label><input type="radio" name="q5" value="d"> (d) 256</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q5">Correct Answer: (c)</div>
+        </div>
 
-            <div class="question-card" id="qCard5">
-                <div class="question-title">5. Which symbol is used to indicate the Start or End of a flowchart?</div>
-                <div class="options">
-                    <label><input type="radio" name="q5" value="A"> A) Rectangle</label>
-                    <label><input type="radio" name="q5" value="B"> B) Parallelogram</label>
-                    <label><input type="radio" name="q5" value="C"> C) Oval (Terminal)</label>
-                    <label><input type="radio" name="q5" value="D"> D) Circle</label>
-                </div>
-            </div>
+        <!-- Q6 -->
+        <div class="question-card" id="card-q6">
+            <div class="question-text">6. Which method do computers primarily use to store negative values?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q6" value="a"> (a) One's Complement</label></li>
+                <li><label><input type="radio" name="q6" value="b"> (b) Two's Complement</label></li>
+                <li><label><input type="radio" name="q6" value="c"> (c) Excess-3 Notation</label></li>
+                <li><label><input type="radio" name="q6" value="d"> (d) Sign-Magnitude</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q6">Correct Answer: (b)</div>
+        </div>
 
-            <div class="question-card" id="qCard6">
-                <div class="question-title">6. Parallelogram symbol in a flowchart represents:</div>
-                <div class="options">
-                    <label><input type="radio" name="q6" value="A"> A) Processing</label>
-                    <label><input type="radio" name="q6" value="B"> B) Input / Output</label>
-                    <label><input type="radio" name="q6" value="C"> C) Decision</label>
-                    <label><input type="radio" name="q6" value="D"> D) Connector</label>
-                </div>
-            </div>
+        <!-- Q7 -->
+        <div class="question-card" id="card-q7">
+            <div class="question-text">7. What is the binary equivalent of the decimal number 83?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q7" value="a"> (a) 1010011</label></li>
+                <li><label><input type="radio" name="q7" value="b"> (b) 1100101</label></li>
+                <li><label><input type="radio" name="q7" value="c"> (c) 1011001</label></li>
+                <li><label><input type="radio" name="q7" value="d"> (d) 1110001</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q7">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard7">
-                <div class="question-title">7. A solution that is spontaneous and reached without deep analysis is known as:</div>
-                <div class="options">
-                    <label><input type="radio" name="q7" value="A"> A) Best solution</label>
-                    <label><input type="radio" name="q7" value="B"> B) Candid solution</label>
-                    <label><input type="radio" name="q7" value="C"> C) Complex solution</label>
-                    <label><input type="radio" name="q7" value="D"> D) Logical solution</label>
-                </div>
-            </div>
+        <!-- Q8 -->
+        <div class="question-card" id="card-q8">
+            <div class="question-text">8. In 32-bit single-precision floating-point representation, how many bits are used for the exponent?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q8" value="a"> (a) 1 bit</label></li>
+                <li><label><input type="radio" name="q8" value="b"> (b) 8 bits</label></li>
+                <li><label><input type="radio" name="q8" value="c"> (c) 23 bits</label></li>
+                <li><label><input type="radio" name="q8" value="d"> (d) 32 bits</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q8">Correct Answer: (b)</div>
+        </div>
 
-            <div class="question-card" id="qCard8">
-                <div class="question-title">8. Analyzing a problem involves understanding the 5 Ws, which include:</div>
-                <div class="options">
-                    <label><input type="radio" name="q8" value="A"> A) What, Who, When, Where, Why</label>
-                    <label><input type="radio" name="q8" value="B"> B) What, Which, Where, Whose, When</label>
-                    <label><input type="radio" name="q8" value="C"> C) Why, Which, When, Where, Whom</label>
-                    <label><input type="radio" name="q8" value="D"> D) Who, What, Where, Work, Way</label>
-                </div>
-            </div>
+        <!-- Q9 -->
+        <div class="question-card" id="card-q9">
+            <div class="question-text">9. What are the tiny dots that make up an image called?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q9" value="a"> (a) Nodes</label></li>
+                <li><label><input type="radio" name="q9" value="b"> (b) Bits</label></li>
+                <li><label><input type="radio" name="q9" value="c"> (c) Bytes</label></li>
+                <li><label><input type="radio" name="q9" value="d"> (d) Pixels</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q9">Correct Answer: (d)</div>
+        </div>
 
-            <div class="question-card" id="qCard9">
-                <div class="question-title">9. A step-by-step procedure to solve a problem written in plain language is called:</div>
-                <div class="options">
-                    <label><input type="radio" name="q9" value="A"> A) Flowchart</label>
-                    <label><input type="radio" name="q9" value="B"> B) Algorithm</label>
-                    <label><input type="radio" name="q9" value="C"> C) Program</label>
-                    <label><input type="radio" name="q9" value="D"> D) Loop</label>
-                </div>
-            </div>
+        <!-- Q10 -->
+        <div class="question-card" id="card-q10">
+            <div class="question-text">10. In the RGB color model, what color does the pixel value (255, 0, 0) represent?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q10" value="a"> (a) Bright Red</label></li>
+                <li><label><input type="radio" name="q10" value="b"> (b) Bright Green</label></li>
+                <li><label><input type="radio" name="q10" value="c"> (c) Bright Blue</label></li>
+                <li><label><input type="radio" name="q10" value="d"> (d) Yellow</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q10">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard10">
-                <div class="question-title">10. Testing an algorithm manually using a table to verify outputs with inputs is called:</div>
-                <div class="options">
-                    <label><input type="radio" name="q10" value="A"> A) Syntax checking</label>
-                    <label><input type="radio" name="q10" value="B"> B) Trace table</label>
-                    <label><input type="radio" name="q10" value="C"> C) Flow control</label>
-                    <label><input type="radio" name="q10" value="D"> D) Dry run</label>
-                </div>
-            </div>
+        <!-- Q11 -->
+        <div class="question-card" id="card-q11">
+            <div class="question-text">11. What is the minimum integer value that can be stored in a signed 1-byte integer?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q11" value="a"> (a) -127</label></li>
+                <li><label><input type="radio" name="q11" value="b"> (b) -128</label></li>
+                <li><label><input type="radio" name="q11" value="c"> (c) -255</label></li>
+                <li><label><input type="radio" name="q11" value="d"> (d) -256</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q11">Correct Answer: (b)</div>
+        </div>
 
-            <div class="question-card" id="qCard11">
-                <div class="question-title">11. Test data that complies with the input requirements of an algorithm is:</div>
-                <div class="options">
-                    <label><input type="radio" name="q11" value="A"> A) Invalid test data</label>
-                    <label><input type="radio" name="q11" value="B"> B) Boundary test data</label>
-                    <label><input type="radio" name="q11" value="C"> C) Valid test data</label>
-                    <label><input type="radio" name="q11" value="D"> D) Absent test data</label>
-                </div>
-            </div>
+        <!-- Q12 -->
+        <div class="question-card" id="card-q12">
+            <div class="question-text">12. Under UTF-32, how many bytes are fixed to represent each character?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q12" value="a"> (a) 1 byte</label></li>
+                <li><label><input type="radio" name="q12" value="b"> (b) 2 bytes</label></li>
+                <li><label><input type="radio" name="q12" value="c"> (c) 4 bytes</label></li>
+                <li><label><input type="radio" name="q12" value="d"> (d) 8 bytes</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q12">Correct Answer: (c)</div>
+        </div>
 
-            <div class="question-card" id="qCard12">
-                <div class="question-title">12. Entering data of incorrect format to check if the program handles errors correctly is:</div>
-                <div class="options">
-                    <label><input type="radio" name="q12" value="A"> A) Valid test data</label>
-                    <label><input type="radio" name="q12" value="B"> B) Invalid test data</label>
-                    <label><input type="radio" name="q12" value="C"> C) Boundary test data</label>
-                    <label><input type="radio" name="q12" value="D"> D) Extreme test data</label>
-                </div>
-            </div>
+        <!-- Q13 -->
+        <div class="question-card" id="card-q13">
+            <div class="question-text">13. How many bytes are in 1 Kilobyte (KB)?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q13" value="a"> (a) 8 Bytes</label></li>
+                <li><label><input type="radio" name="q13" value="b"> (b) 1000 Bytes</label></li>
+                <li><label><input type="radio" name="q13" value="c"> (c) 1024 Bytes</label></li>
+                <li><label><input type="radio" name="q13" value="d"> (d) 1,048,576 Bytes</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q13">Correct Answer: (c)</div>
+        </div>
 
-            <div class="question-card" id="qCard13">
-                <div class="question-title">13. Test data containing values at the maximum or minimum limits is called:</div>
-                <div class="options">
-                    <label><input type="radio" name="q13" value="A"> A) Valid test data</label>
-                    <label><input type="radio" name="q13" value="B"> B) Boundary test data</label>
-                    <label><input type="radio" name="q13" value="C"> C) Invalid test data</label>
-                    <label><input type="radio" name="q13" value="D"> D) Random test data</label>
-                </div>
-            </div>
+        <!-- Q14 -->
+        <div class="question-card" id="card-q14">
+            <div class="question-text">14. What is the octal equivalent of the decimal number 83?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q14" value="a"> (a) 123</label></li>
+                <li><label><input type="radio" name="q14" value="b"> (b) 653</label></li>
+                <li><label><input type="radio" name="q14" value="c"> (c) 83</label></li>
+                <li><label><input type="radio" name="q14" value="d"> (d) 101</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q14">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard14">
-                <div class="question-title">14. Which strategy breaks down a complex problem into smaller, manageable sub-problems?</div>
-                <div class="options">
-                    <label><input type="radio" name="q14" value="A"> A) Act it out</label>
-                    <label><input type="radio" name="q14" value="B"> B) Divide and Conquer</label>
-                    <label><input type="radio" name="q14" value="C"> C) Guess, check and improve</label>
-                    <label><input type="radio" name="q14" value="D"> D) Prototype</label>
-                </div>
-            </div>
+        <!-- Q15 -->
+        <div class="question-card" id="card-q15">
+            <div class="question-text">15. What does the binary number 110101011 equal to in octal?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q15" value="a"> (a) 123</label></li>
+                <li><label><input type="radio" name="q15" value="b"> (b) 653</label></li>
+                <li><label><input type="radio" name="q15" value="c"> (c) 523</label></li>
+                <li><label><input type="radio" name="q15" value="d"> (d) 419</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q15">Correct Answer: (b)</div>
+        </div>
 
-            <div class="question-card" id="qCard15">
-                <div class="question-title">15. An error that occurs when an algorithm gives incorrect results for correct input is a:</div>
-                <div class="options">
-                    <label><input type="radio" name="q15" value="A"> A) Syntax error</label>
-                    <label><input type="radio" name="q15" value="B"> B) Logical error</label>
-                    <label><input type="radio" name="q15" value="C"> C) Runtime error</label>
-                    <label><input type="radio" name="q15" value="D"> D) Hardware error</label>
-                </div>
-            </div>
+        <!-- Q16 -->
+        <div class="question-card" id="card-q16">
+            <div class="question-text">16. Which image file format is uncompressed, supports transparency, and maintains high quality?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q16" value="a"> (a) JPEG</label></li>
+                <li><label><input type="radio" name="q16" value="b"> (b) PNG</label></li>
+                <li><label><input type="radio" name="q16" value="c"> (c) GIF</label></li>
+                <li><label><input type="radio" name="q16" value="d"> (d) MP4</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q16">Correct Answer: (b)</div>
+        </div>
 
-            <div class="question-card" id="qCard16">
-                <div class="question-title">16. The process of identifying and correcting errors in a program is called:</div>
-                <div class="options">
-                    <label><input type="radio" name="q16" value="A"> A) Coding</label>
-                    <label><input type="radio" name="q16" value="B"> B) Debugging</label>
-                    <label><input type="radio" name="q16" value="C"> C) Testing</label>
-                    <label><input type="radio" name="q16" value="D"> D) Designing</label>
-                </div>
-            </div>
+        <!-- Q17 -->
+        <div class="question-card" id="card-q17">
+            <div class="question-text">17. In binary addition rules, what is 1 + 1?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q17" value="a"> (a) 0, with a carry of 1 to the next higher bit</label></li>
+                <li><label><input type="radio" name="q17" value="b"> (b) 1, with a carry of 0</label></li>
+                <li><label><input type="radio" name="q17" value="c"> (c) 1, with a carry of 1</label></li>
+                <li><label><input type="radio" name="q17" value="d"> (d) 2</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q17">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard17">
-                <div class="question-title">17. Small circle symbol in a flowchart is used as a:</div>
-                <div class="options">
-                    <label><input type="radio" name="q17" value="A"> A) Terminal</label>
-                    <label><input type="radio" name="q17" value="B"> B) Connector</label>
-                    <label><input type="radio" name="q17" value="C"> C) Process</label>
-                    <label><input type="radio" name="q17" value="D"> D) Decision</label>
-                </div>
-            </div>
+        <!-- Q18 -->
+        <div class="question-card" id="card-q18">
+            <div class="question-text">18. The first hard drive, created by IBM in 1956, weighed:</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q18" value="a"> (a) Over a ton</label></li>
+                <li><label><input type="radio" name="q18" value="b"> (b) 10 kilograms</label></li>
+                <li><label><input type="radio" name="q18" value="c"> (c) 100 pounds</label></li>
+                <li><label><input type="radio" name="q18" value="d"> (d) 5 tons</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q18">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard18">
-                <div class="question-title">18. To draw a flowchart, which of the following is essential to determine first?</div>
-                <div class="options">
-                    <label><input type="radio" name="q18" value="A"> A) Programming language</label>
-                    <label><input type="radio" name="q18" value="B"> B) Inputs, Processing, and Outputs</label>
-                    <label><input type="radio" name="q18" value="C"> C) Hardware specs</label>
-                    <label><input type="radio" name="q18" value="D"> D) Compiler type</label>
-                </div>
-            </div>
+        <!-- Q19 -->
+        <div class="question-card" id="card-q19">
+            <div class="question-text">19. What is the approximate range of values for single-precision floating point numbers?</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q19" value="a"> (a) 1.4 x 10^-45 to 3.4 x 10^38</label></li>
+                <li><label><input type="radio" name="q19" value="b"> (b) 4.9 x 10^-324 to 1.8 x 10^308</label></li>
+                <li><label><input type="radio" name="q19" value="c"> (c) 1.4 x 10^-38 to 3.4 x 10^45</label></li>
+                <li><label><input type="radio" name="q19" value="d"> (d) 4.9 x 10^-308 to 1.8 x 10^324</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q19">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard19">
-                <div class="question-title">19. Which strategy involves making a pictorial representation or model of a solution?</div>
-                <div class="options">
-                    <label><input type="radio" name="q19" value="A"> A) Prototype</label>
-                    <label><input type="radio" name="q19" value="B"> B) Act it out</label>
-                    <label><input type="radio" name="q19" value="C"> C) Draw a picture</label>
-                    <label><input type="radio" name="q19" value="D"> D) Divide and Conquer</label>
-                </div>
-            </div>
+        <!-- Q20 -->
+        <div class="question-card" id="card-q20">
+            <div class="question-text">20. Convert the decimal number 2297 to its Hexadecimal form:</div>
+            <ul class="options-list">
+                <li><label><input type="radio" name="q20" value="a"> (a) 8F9</label></li>
+                <li><label><input type="radio" name="q20" value="b"> (b) D6B2</label></li>
+                <li><label><input type="radio" name="q20" value="c"> (c) 1A3</label></li>
+                <li><label><input type="radio" name="q20" value="d"> (d) 419</label></li>
+            </ul>
+            <div class="correct-answer-hint" id="hint-q20">Correct Answer: (a)</div>
+        </div>
 
-            <div class="question-card" id="qCard20">
-                <div class="question-title">20. What is used to show the direction of flow of processing in a flowchart?</div>
-                <div class="options">
-                    <label><input type="radio" name="q20" value="A"> A) Flow lines (Arrows)</label>
-                    <label><input type="radio" name="q20" value="B"> B) Dotted lines</label>
-                    <label><input type="radio" name="q20" value="C"> C) Connectors</label>
-                    <label><input type="radio" name="q20" value="D"> D) Terminal lines</label>
-                </div>
-            </div>
+        <div class="actions">
+            <button type="button" class="btn btn-submit" onclick="submitQuiz()">Submit Test & Check Answers</button>
+            <button type="button" class="btn btn-reset" onclick="resetQuiz()">Reset Test</button>
+        </div>
+    </form>
 
-            <div class="nav-buttons">
-                <button type="button" class="btn-action btn-secondary" id="prevBtn" onclick="navigate(-1)" style="display:none;">Previous</button>
-                <button type="button" class="btn-action" id="nextBtn" onclick="navigate(1)">Next</button>
-                <button type="button" class="btn-action" id="submitBtn" onclick="calculateScore()" style="display:none; background-color: #27ae60;">Submit Test</button>
-            </div>
-        </form>
-    </div>
-
-    <div id="result-container"></div>
+    <div id="result-box"></div>
 </div>
 
 <script>
-    let activeStudentName = "";
-    let currentQuestion = 1;
-    const totalQuestions = 20;
-
-    function startTest() {
-        const nameInput = document.getElementById('studentName').value.trim();
-        const nameError = document.getElementById('nameError');
-
-        if (nameInput === "") {
-            nameError.style.display = "block";
-            return;
-        }
-
-        nameError.style.display = "none";
-        activeStudentName = nameInput;
-
-        document.getElementById('displayStudentName').innerText = "Student: " + activeStudentName;
-        document.getElementById('registration-section').style.display = "none";
-        document.getElementById('quiz-section').style.display = "block";
-        updateQuestionView();
-    }
-
-    function navigate(step) {
-        currentQuestion += step;
-        if (currentQuestion < 1) currentQuestion = 1;
-        if (currentQuestion > totalQuestions) currentQuestion = totalQuestions;
-        updateQuestionView();
-    }
-
-    function updateQuestionView() {
-        for (let i = 1; i <= totalQuestions; i++) {
-            document.getElementById('qCard' + i).classList.remove('active');
-        }
-        document.getElementById('qCard' + currentQuestion).classList.add('active');
-
-        document.getElementById('questionProgress').innerText = `Question ${currentQuestion} / ${totalQuestions}`;
-
-        document.getElementById('prevBtn').style.display = (currentQuestion === 1) ? 'none' : 'block';
-        if (currentQuestion === totalQuestions) {
-            document.getElementById('nextBtn').style.display = 'none';
-            document.getElementById('submitBtn').style.display = 'block';
-        } else {
-            document.getElementById('nextBtn').style.display = 'block';
-            document.getElementById('submitBtn').style.display = 'none';
-        }
-    }
-
-    function calculateScore() {
-        const correctAnswers = {
-            q1: "B", q2: "A", q3: "B", q4: "C", q5: "C",
-            q6: "B", q7: "B", q8: "A", q9: "B", q10: "B",
-            q11: "C", q12: "B", q13: "B", q14: "B", q15: "B",
-            q16: "B", q17: "B", q18: "B", q19: "A", q20: "A"
+    function submitQuiz() {
+        const answers = {
+            q1: 'a', q2: 'b', q3: 'a', q4: 'a', q5: 'c',
+            q6: 'b', q7: 'a', q8: 'b', q9: 'd', q10: 'a',
+            q11: 'b', q12: 'c', q13: 'c', q14: 'a', q15: 'b',
+            q16: 'b', q17: 'a', q18: 'a', q19: 'a', q20: 'a'
         };
-
+        
         let score = 0;
-        let form = document.getElementById('quizForm');
+        const totalQuestions = 20;
 
-        for (let key in correctAnswers) {
-            let selectedOption = form.elements[key].value;
-            if (selectedOption === correctAnswers[key]) {
-                score++;
+        for (let i = 1; i <= totalQuestions; i++) {
+            const qName = 'q' + i;
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const card = document.getElementById(`card-q${i}`);
+            const hint = document.getElementById(`hint-q${i}`);
+            
+            // Clear prior results
+            card.classList.remove('correct', 'incorrect');
+            if (hint) hint.style.display = 'none';
+
+            if (selected) {
+                if (selected.value === answers[qName]) {
+                    score++;
+                    card.classList.add('correct');
+                } else {
+                    card.classList.add('incorrect');
+                    if (hint) hint.style.display = 'block';
+                }
+            } else {
+                card.classList.add('incorrect');
+                if (hint) hint.style.display = 'block';
             }
         }
 
-        document.getElementById('quiz-section').style.display = 'none';
-        let resultDiv = document.getElementById('result-container');
-        resultDiv.style.display = 'block';
+        const resultBox = document.getElementById('result-box');
+        resultBox.innerText = "Final Score: " + score + " / " + totalQuestions + " (" + Math.round((score / totalQuestions) * 100) + "%)";
+        resultBox.style.display = 'block';
         
-        let percentage = (score / totalQuestions) * 100;
-        resultDiv.innerHTML = `
-            <h3>Test Result Summary</h3>
-            <p><strong>Student Name:</strong> ${activeStudentName}</p>
-            <p><strong>Score:</strong> ${score} / ${totalQuestions} (${percentage}%)</p>
-        `;
+        // Auto scroll to results box
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        const totalQuestions = 20;
+        for (let i = 1; i <= totalQuestions; i++) {
+            const card = document.getElementById(`card-q${i}`);
+            const hint = document.getElementById(`hint-q${i}`);
+            card.classList.remove('correct', 'incorrect');
+            if (hint) hint.style.display = 'none';
+        }
+        document.getElementById('quizForm').reset();
+        document.getElementById('result-box').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 </script>
 
