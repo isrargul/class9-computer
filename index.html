@@ -12,7 +12,7 @@
             color: #333;
         }
         .quiz-container {
-            max-width: 750px;
+            max-width: 700px;
             margin: 0 auto;
             background: #ffffff;
             padding: 25px;
@@ -74,23 +74,43 @@
             border-radius: 4px;
             font-size: 15px;
         }
-        .question-block {
+        .question-card {
+            display: none;
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 6px;
             margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e0e0e0;
+        }
+        .question-card.active {
+            display: block;
         }
         .question-title {
             font-weight: bold;
-            margin-bottom: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #1a5276;
         }
         .options label {
             display: block;
-            margin: 6px 0;
+            margin: 10px 0;
+            padding: 8px 12px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
             cursor: pointer;
+            transition: background 0.2s;
+        }
+        .options label:hover {
+            background: #f0f4f8;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
         }
         .btn-action {
-            display: block;
-            width: 100%;
+            flex: 1;
             background-color: #1a5276;
             color: white;
             border: none;
@@ -98,10 +118,15 @@
             font-size: 16px;
             border-radius: 5px;
             cursor: pointer;
-            margin-top: 15px;
         }
         .btn-action:hover {
             background-color: #154360;
+        }
+        .btn-secondary {
+            background-color: #7f8c8d;
+        }
+        .btn-secondary:hover {
+            background-color: #626567;
         }
         #quiz-section {
             display: none;
@@ -142,7 +167,6 @@
         <p>Test Prepared By: <strong>Israr Gul Durrani</strong> | WhatsApp: <strong>03336006769</strong></p>
     </div>
 
-    <!-- Registration Section -->
     <div id="registration-section" class="registration-box">
         <h3 style="margin-top:0; color:#1a5276;">Student Registration</h3>
         <div class="form-group">
@@ -157,17 +181,14 @@
         <button type="button" class="btn-action" onclick="startTest()">Start E-Test</button>
     </div>
 
-    <!-- Quiz Section -->
     <div id="quiz-section">
         <div class="info-bar">
             <span id="displayStudentName">Student: </span>
-            <span>Subject: Computer Science</span>
-            <span>Total Marks: 20</span>
+            <span id="questionProgress">Question 1 / 20</span>
         </div>
 
         <form id="quizForm">
-            <!-- Question 1 -->
-            <div class="question-block">
+            <div class="question-card active" id="qCard1">
                 <div class="question-title">1. Which of the following is the first step in solving a problem?</div>
                 <div class="options">
                     <label><input type="radio" name="q1" value="A"> A) Planning a solution</label>
@@ -177,8 +198,7 @@
                 </div>
             </div>
 
-            <!-- Question 2 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard2">
                 <div class="question-title">2. A pictorial representation of an algorithm is called a:</div>
                 <div class="options">
                     <label><input type="radio" name="q2" value="A"> A) Flowchart</label>
@@ -188,8 +208,7 @@
                 </div>
             </div>
 
-            <!-- Question 3 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard3">
                 <div class="question-title">3. Which symbol in a flowchart represents a decision-making step?</div>
                 <div class="options">
                     <label><input type="radio" name="q3" value="A"> A) Oval</label>
@@ -199,8 +218,7 @@
                 </div>
             </div>
 
-            <!-- Question 4 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard4">
                 <div class="question-title">4. A rectangle symbol in a flowchart is used to show:</div>
                 <div class="options">
                     <label><input type="radio" name="q4" value="A"> A) Input / Output</label>
@@ -210,8 +228,7 @@
                 </div>
             </div>
 
-            <!-- Question 5 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard5">
                 <div class="question-title">5. Which symbol is used to indicate the Start or End of a flowchart?</div>
                 <div class="options">
                     <label><input type="radio" name="q5" value="A"> A) Rectangle</label>
@@ -221,8 +238,7 @@
                 </div>
             </div>
 
-            <!-- Question 6 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard6">
                 <div class="question-title">6. Parallelogram symbol in a flowchart represents:</div>
                 <div class="options">
                     <label><input type="radio" name="q6" value="A"> A) Processing</label>
@@ -232,8 +248,7 @@
                 </div>
             </div>
 
-            <!-- Question 7 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard7">
                 <div class="question-title">7. A solution that is spontaneous and reached without deep analysis is known as:</div>
                 <div class="options">
                     <label><input type="radio" name="q7" value="A"> A) Best solution</label>
@@ -243,8 +258,7 @@
                 </div>
             </div>
 
-            <!-- Question 8 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard8">
                 <div class="question-title">8. Analyzing a problem involves understanding the 5 Ws, which include:</div>
                 <div class="options">
                     <label><input type="radio" name="q8" value="A"> A) What, Who, When, Where, Why</label>
@@ -254,8 +268,7 @@
                 </div>
             </div>
 
-            <!-- Question 9 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard9">
                 <div class="question-title">9. A step-by-step procedure to solve a problem written in plain language is called:</div>
                 <div class="options">
                     <label><input type="radio" name="q9" value="A"> A) Flowchart</label>
@@ -265,8 +278,7 @@
                 </div>
             </div>
 
-            <!-- Question 10 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard10">
                 <div class="question-title">10. Testing an algorithm manually using a table to verify outputs with inputs is called:</div>
                 <div class="options">
                     <label><input type="radio" name="q10" value="A"> A) Syntax checking</label>
@@ -276,8 +288,7 @@
                 </div>
             </div>
 
-            <!-- Question 11 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard11">
                 <div class="question-title">11. Test data that complies with the input requirements of an algorithm is:</div>
                 <div class="options">
                     <label><input type="radio" name="q11" value="A"> A) Invalid test data</label>
@@ -287,8 +298,7 @@
                 </div>
             </div>
 
-            <!-- Question 12 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard12">
                 <div class="question-title">12. Entering data of incorrect format to check if the program handles errors correctly is:</div>
                 <div class="options">
                     <label><input type="radio" name="q12" value="A"> A) Valid test data</label>
@@ -298,8 +308,7 @@
                 </div>
             </div>
 
-            <!-- Question 13 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard13">
                 <div class="question-title">13. Test data containing values at the maximum or minimum limits is called:</div>
                 <div class="options">
                     <label><input type="radio" name="q13" value="A"> A) Valid test data</label>
@@ -309,8 +318,7 @@
                 </div>
             </div>
 
-            <!-- Question 14 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard14">
                 <div class="question-title">14. Which strategy breaks down a complex problem into smaller, manageable sub-problems?</div>
                 <div class="options">
                     <label><input type="radio" name="q14" value="A"> A) Act it out</label>
@@ -320,8 +328,7 @@
                 </div>
             </div>
 
-            <!-- Question 15 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard15">
                 <div class="question-title">15. An error that occurs when an algorithm gives incorrect results for correct input is a:</div>
                 <div class="options">
                     <label><input type="radio" name="q15" value="A"> A) Syntax error</label>
@@ -331,8 +338,7 @@
                 </div>
             </div>
 
-            <!-- Question 16 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard16">
                 <div class="question-title">16. The process of identifying and correcting errors in a program is called:</div>
                 <div class="options">
                     <label><input type="radio" name="q16" value="A"> A) Coding</label>
@@ -342,8 +348,7 @@
                 </div>
             </div>
 
-            <!-- Question 17 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard17">
                 <div class="question-title">17. Small circle symbol in a flowchart is used as a:</div>
                 <div class="options">
                     <label><input type="radio" name="q17" value="A"> A) Terminal</label>
@@ -353,8 +358,7 @@
                 </div>
             </div>
 
-            <!-- Question 18 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard18">
                 <div class="question-title">18. To draw a flowchart, which of the following is essential to determine first?</div>
                 <div class="options">
                     <label><input type="radio" name="q18" value="A"> A) Programming language</label>
@@ -364,8 +368,7 @@
                 </div>
             </div>
 
-            <!-- Question 19 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard19">
                 <div class="question-title">19. Which strategy involves making a pictorial representation or model of a solution?</div>
                 <div class="options">
                     <label><input type="radio" name="q19" value="A"> A) Prototype</label>
@@ -375,8 +378,7 @@
                 </div>
             </div>
 
-            <!-- Question 20 -->
-            <div class="question-block">
+            <div class="question-card" id="qCard20">
                 <div class="question-title">20. What is used to show the direction of flow of processing in a flowchart?</div>
                 <div class="options">
                     <label><input type="radio" name="q20" value="A"> A) Flow lines (Arrows)</label>
@@ -386,16 +388,21 @@
                 </div>
             </div>
 
-            <button type="button" class="btn-action" onclick="calculateScore()">Submit Test</button>
+            <div class="nav-buttons">
+                <button type="button" class="btn-action btn-secondary" id="prevBtn" onclick="navigate(-1)" style="display:none;">Previous</button>
+                <button type="button" class="btn-action" id="nextBtn" onclick="navigate(1)">Next</button>
+                <button type="button" class="btn-action" id="submitBtn" onclick="calculateScore()" style="display:none; background-color: #27ae60;">Submit Test</button>
+            </div>
         </form>
     </div>
 
-    <!-- Result Display Section -->
     <div id="result-container"></div>
 </div>
 
 <script>
     let activeStudentName = "";
+    let currentQuestion = 1;
+    const totalQuestions = 20;
 
     function startTest() {
         const nameInput = document.getElementById('studentName').value.trim();
@@ -412,7 +419,32 @@
         document.getElementById('displayStudentName').innerText = "Student: " + activeStudentName;
         document.getElementById('registration-section').style.display = "none";
         document.getElementById('quiz-section').style.display = "block";
-        window.scrollTo(0, 0);
+        updateQuestionView();
+    }
+
+    function navigate(step) {
+        currentQuestion += step;
+        if (currentQuestion < 1) currentQuestion = 1;
+        if (currentQuestion > totalQuestions) currentQuestion = totalQuestions;
+        updateQuestionView();
+    }
+
+    function updateQuestionView() {
+        for (let i = 1; i <= totalQuestions; i++) {
+            document.getElementById('qCard' + i).classList.remove('active');
+        }
+        document.getElementById('qCard' + currentQuestion).classList.add('active');
+
+        document.getElementById('questionProgress').innerText = `Question ${currentQuestion} / ${totalQuestions}`;
+
+        document.getElementById('prevBtn').style.display = (currentQuestion === 1) ? 'none' : 'block';
+        if (currentQuestion === totalQuestions) {
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'block';
+        } else {
+            document.getElementById('nextBtn').style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'none';
+        }
     }
 
     function calculateScore() {
@@ -424,7 +456,6 @@
         };
 
         let score = 0;
-        let totalQuestions = Object.keys(correctAnswers).length;
         let form = document.getElementById('quizForm');
 
         for (let key in correctAnswers) {
@@ -434,7 +465,7 @@
             }
         }
 
-        document.getElementById('quizForm').style.display = 'none';
+        document.getElementById('quiz-section').style.display = 'none';
         let resultDiv = document.getElementById('result-container');
         resultDiv.style.display = 'block';
         
@@ -444,7 +475,6 @@
             <p><strong>Student Name:</strong> ${activeStudentName}</p>
             <p><strong>Score:</strong> ${score} / ${totalQuestions} (${percentage}%)</p>
         `;
-        window.scrollTo(0, document.body.scrollHeight);
     }
 </script>
 
