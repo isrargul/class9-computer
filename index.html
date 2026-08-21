@@ -1,1 +1,348 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 9 Computer Science Test - Mairi Darsgah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        .quiz-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1a5276;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            color: #1a5276;
+            font-size: 26px;
+            text-transform: uppercase;
+        }
+        .header h3 {
+            margin: 5px 0;
+            color: #333;
+            font-size: 18px;
+        }
+        .header p {
+            margin: 3px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #eef2f5;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .question-block {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .question-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .options label {
+            display: block;
+            margin: 6px 0;
+            cursor: pointer;
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: #1a5276;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-submit:hover {
+            background-color: #154360;
+        }
+        #result-container {
+            margin-top: 20px;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="header">
+        <h1>Mairi Darsgah</h1>
+        <h3>Computer Science Online Test (Class 9)</h3>
+        <p><strong>Punjab Textbook Board — Chapter 1: Problem Solving</strong></p>
+        <p>Test Prepared By: <strong>Israr Gul Durrani</strong> | WhatsApp: <strong>03336006769</strong></p>
+    </div>
+
+    <div class="info-bar">
+        <span>Subject: Computer Science</span>
+        <span>Total Questions: 20</span>
+        <span>Total Marks: 20</span>
+    </div>
+
+    <form id="quizForm">
+        <div class="question-block">
+            <div class="question-title">1. Which of the following is the first step in solving a problem?</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A) Planning a solution</label>
+                <label><input type="radio" name="q1" value="B"> B) Defining a problem</label>
+                <label><input type="radio" name="q1" value="C"> C) Analyzing the problem</label>
+                <label><input type="radio" name="q1" value="D"> D) Candid solution</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">2. A pictorial representation of an algorithm is called a:</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A) Flowchart</label>
+                <label><input type="radio" name="q2" value="B"> B) Graph</label>
+                <label><input type="radio" name="q2" value="C"> C) Matrix</label>
+                <label><input type="radio" name="q2" value="D"> D) Data structure</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">3. Which symbol in a flowchart represents a decision-making step?</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A) Oval</label>
+                <label><input type="radio" name="q3" value="B"> B) Diamond</label>
+                <label><input type="radio" name="q3" value="C"> C) Parallelogram</label>
+                <label><input type="radio" name="q3" value="D"> D) Rectangle</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">4. A rectangle symbol in a flowchart is used to show:</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A) Input / Output</label>
+                <label><input type="radio" name="q4" value="B"> B) Decision Making</label>
+                <label><input type="radio" name="q4" value="C"> C) Processing</label>
+                <label><input type="radio" name="q4" value="D"> D) Start / Stop</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">5. Which symbol is used to indicate the Start or End of a flowchart?</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A) Rectangle</label>
+                <label><input type="radio" name="q5" value="B"> B) Parallelogram</label>
+                <label><input type="radio" name="q5" value="C"> C) Oval (Terminal)</label>
+                <label><input type="radio" name="q5" value="D"> D) Circle</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">6. Parallelogram symbol in a flowchart represents:</div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> A) Processing</label>
+                <label><input type="radio" name="q6" value="B"> B) Input / Output</label>
+                <label><input type="radio" name="q6" value="C"> C) Decision</label>
+                <label><input type="radio" name="q6" value="D"> D) Connector</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">7. A solution that is spontaneous and reached without deep analysis is known as:</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> A) Best solution</label>
+                <label><input type="radio" name="q7" value="B"> B) Candid solution</label>
+                <label><input type="radio" name="q7" value="C"> C) Complex solution</label>
+                <label><input type="radio" name="q7" value="D"> D) Logical solution</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">8. Analyzing a problem involves understanding the 5 Ws, which include:</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A) What, Who, When, Where, Why</label>
+                <label><input type="radio" name="q8" value="B"> B) What, Which, Where, Whose, When</label>
+                <label><input type="radio" name="q8" value="C"> C) Why, Which, When, Where, Whom</label>
+                <label><input type="radio" name="q8" value="D"> D) Who, What, Where, Work, Way</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">9. A step-by-step procedure to solve a problem written in plain language is called:</div>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> A) Flowchart</label>
+                <label><input type="radio" name="q9" value="B"> B) Algorithm</label>
+                <label><input type="radio" name="q9" value="C"> C) Program</label>
+                <label><input type="radio" name="q9" value="D"> D) Loop</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">10. Testing an algorithm manually using a table to verify outputs with inputs is called:</div>
+            <div class="options">
+                <label><input type="radio" name="q10" value="A"> A) Syntax checking</label>
+                <label><input type="radio" name="q10" value="B"> B) Trace table</label>
+                <label><input type="radio" name="q10" value="C"> C) Flow control</label>
+                <label><input type="radio" name="q10" value="D"> D) Dry run</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">11. Test data that complies with the input requirements of an algorithm is:</div>
+            <div class="options">
+                <label><input type="radio" name="q11" value="A"> A) Invalid test data</label>
+                <label><input type="radio" name="q11" value="B"> B) Boundary test data</label>
+                <label><input type="radio" name="q11" value="C"> C) Valid test data</label>
+                <label><input type="radio" name="q11" value="D"> D) Absent test data</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">12. Entering data of incorrect format to check if the program handles errors correctly is:</div>
+            <div class="options">
+                <label><input type="radio" name="q12" value="A"> A) Valid test data</label>
+                <label><input type="radio" name="q12" value="B"> B) Invalid test data</label>
+                <label><input type="radio" name="q12" value="C"> C) Boundary test data</label>
+                <label><input type="radio" name="q12" value="D"> D) Extreme test data</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">13. Test data containing values at the maximum or minimum limits is called:</div>
+            <div class="options">
+                <label><input type="radio" name="q13" value="A"> A) Valid test data</label>
+                <label><input type="radio" name="q13" value="B"> B) Boundary test data</label>
+                <label><input type="radio" name="q13" value="C"> C) Invalid test data</label>
+                <label><input type="radio" name="q13" value="D"> D) Random test data</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">14. Which strategy breaks down a complex problem into smaller, manageable sub-problems?</div>
+            <div class="options">
+                <label><input type="radio" name="q14" value="A"> A) Act it out</label>
+                <label><input type="radio" name="q14" value="B"> B) Divide and Conquer</label>
+                <label><input type="radio" name="q14" value="C"> C) Guess, check and improve</label>
+                <label><input type="radio" name="q14" value="D"> D) Prototype</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">15. An error that occurs when an algorithm gives incorrect results for correct input is a:</div>
+            <div class="options">
+                <label><input type="radio" name="q15" value="A"> A) Syntax error</label>
+                <label><input type="radio" name="q15" value="B"> B) Logical error</label>
+                <label><input type="radio" name="q15" value="C"> C) Runtime error</label>
+                <label><input type="radio" name="q15" value="D"> D) Hardware error</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">16. The process of identifying and correcting errors in a program is called:</div>
+            <div class="options">
+                <label><input type="radio" name="q16" value="A"> A) Coding</label>
+                <label><input type="radio" name="q16" value="B"> B) Debugging</label>
+                <label><input type="radio" name="q16" value="C"> C) Testing</label>
+                <label><input type="radio" name="q16" value="D"> D) Designing</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">17. Small circle symbol in a flowchart is used as a:</div>
+            <div class="options">
+                <label><input type="radio" name="q17" value="A"> A) Terminal</label>
+                <label><input type="radio" name="q17" value="B"> B) Connector</label>
+                <label><input type="radio" name="q17" value="C"> C) Process</label>
+                <label><input type="radio" name="q17" value="D"> D) Decision</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">18. To draw a flowchart, which of the following is essential to determine first?</div>
+            <div class="options">
+                <label><input type="radio" name="q18" value="A"> A) Programming language</label>
+                <label><input type="radio" name="q18" value="B"> B) Inputs, Processing, and Outputs</label>
+                <label><input type="radio" name="q18" value="C"> C) Hardware specs</label>
+                <label><input type="radio" name="q18" value="D"> D) Compiler type</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">19. Which strategy involves making a pictorial representation or model of a solution?</div>
+            <div class="options">
+                <label><input type="radio" name="q19" value="A"> A) Prototype</label>
+                <label><input type="radio" name="q19" value="B"> B) Act it out</label>
+                <label><input type="radio" name="q19" value="C"> C) Draw a picture</label>
+                <label><input type="radio" name="q19" value="D"> D) Divide and Conquer</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">20. What is used to show the direction of flow of processing in a flowchart?</div>
+            <div class="options">
+                <label><input type="radio" name="q20" value="A"> A) Flow lines (Arrows)</label>
+                <label><input type="radio" name="q20" value="B"> B) Dotted lines</label>
+                <label><input type="radio" name="q20" value="C"> C) Connectors</label>
+                <label><input type="radio" name="q20" value="D"> D) Terminal lines</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="calculateScore()">Submit Test</button>
+    </form>
+
+    <div id="result-container"></div>
+</div>
+
+<script>
+    function calculateScore() {
+        const correctAnswers = {
+            q1: "B", q2: "A", q3: "B", q4: "C", q5: "C",
+            q6: "B", q7: "B", q8: "A", q9: "B", q10: "B",
+            q11: "C", q12: "B", q13: "B", q14: "B", q15: "B",
+            q16: "B", q17: "B", q18: "B", q19: "A", q20: "A"
+        };
+
+        let score = 0;
+        let totalQuestions = Object.keys(correctAnswers).length;
+        let form = document.getElementById('quizForm');
+
+        for (let key in correctAnswers) {
+            let selectedOption = form.elements[key].value;
+            if (selectedOption === correctAnswers[key]) {
+                score++;
+            }
+        }
+
+        let resultDiv = document.getElementById('result-container');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `You scored ${score} out of ${totalQuestions}!`;
+    }
+</script>
+
+</body>
+</html>
